@@ -27,10 +27,11 @@
 
 import React from "react"
 import UseEffect from "./assets/Useeffect"
+import Navbar from "./assets/Navbar"
 const App = () => {
     return (
         <div>App
-            <UseEffect />
+            <Navbar />
         </div>
     )
 }
