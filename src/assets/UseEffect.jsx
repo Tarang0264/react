@@ -180,49 +180,93 @@
 
 
 
+// import React, { useEffect, useState } from "react";
+
+// const Tarang = () => {
+
+//     const [products, setProducts] = useState([]);
+//     const [loading, setLoading] = useState(true);
+
+//     useEffect(() => {
+//         fetch("https://fakestoreapi.com/products")
+//             .then((response) => response.json())
+//             .then((result) => {
+//                 setProducts(result);
+//                 setLoading(false);
+//             })
+//             .catch((error) => {
+//                 console.log(error);
+//             });
+//     }, []);
+
+//     return (
+//         <div>
+//             <h1>All Products</h1>
+
+//             {loading ? (
+//                 <p>Loading...</p>
+//             ) : (
+//                 products.map((item) => (
+//                     <div key={item.id}>
+//                         <img src={item.image} alt={item.title} width="150" />
+//                         <h3>{item.title}</h3>
+
+//                         <p>Price: ${item.price}</p>
+
+//                         <p>Rating: {item.rating.rate} </p>
+//                         <p>Reviews: {item.rating.count}</p>
+
+//                     </div>
+//                 ))
+//             )}
+//         </div>
+//     );
+// };
+
+// export default Tarang;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 import React, { useEffect, useState } from "react";
 
-const Tarang = () => {
+const Clock = () => {
 
-    const [products, setProducts] = useState([]);
-    const [loading, setLoading] = useState(true);
+    const [time, setTime] = useState(new Date());
 
     useEffect(() => {
-        fetch("https://fakestoreapi.com/products")
-            .then((response) => response.json())
-            .then((result) => {
-                setProducts(result);
-                setLoading(false);
-            })
-            .catch((error) => {
-                console.log(error);
-            });
+
+        const timer = setInterval(() => {
+            setTime(new Date());
+        }, 1000);
+
+        return () => clearInterval(timer);
+
     }, []);
 
     return (
-        <div>
-            <h1>All Products</h1>
+        <div className="flex items-center justify-center h-screen bg-gray-900">
 
-            {loading ? (
-                <p>Loading...</p>
-            ) : (
-                products.map((item) => (
-                    <div key={item.id}>
-                        <img src={item.image} alt={item.title} width="150" />
-                        <h3>{item.title}</h3>
+            <div className="bg-black text-green-400 text-5xl font-bold p-10 rounded-2xl shadow-lg">
+                {time.toLocaleTimeString()}
+            </div>
 
-                        <p>Price: ${item.price}</p>
-
-                        <p>Rating: {item.rating.rate} </p>
-                        <p>Reviews: {item.rating.count}</p>
-
-                    </div>
-                ))
-            )}
         </div>
     );
 };
 
-export default Tarang;
-
+export default Clock;
 
