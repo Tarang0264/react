@@ -260,7 +260,7 @@ const Clock = () => {
     return (
         <div className="flex items-center justify-center h-screen bg-gray-900">
 
-            <div className="bg-black text-green-400 text-5xl font-bold p-10 rounded-2xl shadow-lg">
+            <div className="bg-gray-300 text-green-400 text-5xl font-bold p-10 rounded-2xl shadow-lg">
                 {time.toLocaleTimeString()}
             </div>
 
